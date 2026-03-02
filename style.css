@@ -1,0 +1,41 @@
+body {
+    background: linear-gradient(135deg, #1b2838 0%, #0f1217 100%);
+    min-height: 100vh;
+}
+
+.steam-gradient {
+    background: linear-gradient(135deg, #66c0f4 0%, #1b2838 100%);
+}
+
+.event-card {
+    transition: all 0.3s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 40px rgba(102, 192, 244, 0.2);
+}
+
+.btn-steam {
+    transition: all 0.2s ease;
+}
+
+.btn-steam:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(102, 192, 244, 0.4);
+}
+
+.input-steam {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(102, 192, 244, 0.2);
+    transition: all 0.2s ease;
+}
+
+.input-steam:focus {
+    border-color: #66c0f4;
+    box-shadow: 0 0 0 3px rgba(102, 192, 244, 0.1);
+}
+
+.glow-text {
+    text-shadow: 0 0 20px rgba(102, 192, 244, 0.5);
+}
