@@ -150,30 +150,50 @@
             <h2 class="text-2xl font-semibold text-steam-blue">📋 Мероприятия в очереди</h2>
             <div id="eventsContainer" class="space-y-3"></div>
             
-            <!-- Download Button -->
-            <button 
-                id="downloadBtn"
-                class="btn-steam w-full bg-steam-green hover:bg-green-400 text-steam-dark font-semibold py-4 px-6 rounded-lg text-lg mt-6"
-            >
-                📥 Скачать ICS файл
-            </button>
+            <!-- Export Buttons -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+                <button 
+                    id="downloadBtn"
+                    class="btn-steam bg-steam-green hover:bg-green-400 text-steam-dark font-semibold py-4 px-6 rounded-lg text-lg"
+                >
+                    📥 Скачать ICS файл
+                </button>
+                <button 
+                    id="copyBtn"
+                    class="btn-steam bg-steam-blue hover:bg-blue-400 text-steam-dark font-semibold py-4 px-6 rounded-lg text-lg"
+                >
+                    📋 Копировать в буфер
+                </button>
+            </div>
         </div>
 
         <!-- Quick Add Presets -->
         <div class="bg-steam-medium rounded-2xl shadow-2xl p-8 border border-steam-light">
             <h2 class="text-2xl font-semibold mb-6 text-steam-blue">⚡ Быстрое добавление</h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <button onclick="setPreset('sale')" class="event-card bg-steam-light hover:bg-steam-blue p-4 rounded-lg text-left">
-                    <div class="font-semibold text-steam-blue">🏷️ Распродажа</div>
-                    <div class="text-sm text-gray-400 mt-1">Steam Sale</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <button onclick="setPreset('sale')" class="event-card bg-steam-light hover:bg-steam-blue p-4 rounded-lg text-left transition-colors">
+                    <div class="font-semibold text-steam-blue">🏷️ Summer Sale</div>
+                    <div class="text-sm text-gray-400 mt-1">Летняя распродажа</div>
                 </button>
-                <button onclick="setPreset('release')" class="event-card bg-steam-light hover:bg-steam-blue p-4 rounded-lg text-left">
+                <button onclick="setPreset('winter_sale')" class="event-card bg-steam-light hover:bg-steam-blue p-4 rounded-lg text-left transition-colors">
+                    <div class="font-semibold text-steam-blue">❄️ Winter Sale</div>
+                    <div class="text-sm text-gray-400 mt-1">Зимняя распродажа</div>
+                </button>
+                <button onclick="setPreset('autumn_sale')" class="event-card bg-steam-light hover:bg-steam-blue p-4 rounded-lg text-left transition-colors">
+                    <div class="font-semibold text-steam-blue">🍂 Autumn Sale</div>
+                    <div class="text-sm text-gray-400 mt-1">Осенняя распродажа</div>
+                </button>
+                <button onclick="setPreset('release')" class="event-card bg-steam-light hover:bg-steam-blue p-4 rounded-lg text-left transition-colors">
                     <div class="font-semibold text-steam-blue">🎮 Релиз игры</div>
-                    <div class="text-sm text-gray-400 mt-1">Game Release</div>
+                    <div class="text-sm text-gray-400 mt-1">Выход новой игры</div>
                 </button>
-                <button onclick="setPreset('event')" class="event-card bg-steam-light hover:bg-steam-blue p-4 rounded-lg text-left">
-                    <div class="font-semibold text-steam-blue">🎯 Событие</div>
-                    <div class="text-sm text-gray-400 mt-1">In-Game Event</div>
+                <button onclick="setPreset('event')" class="event-card bg-steam-light hover:bg-steam-blue p-4 rounded-lg text-left transition-colors">
+                    <div class="font-semibold text-steam-blue">🎯 Игровое событие</div>
+                    <div class="text-sm text-gray-400 mt-1">Событие в игре</div>
+                </button>
+                <button onclick="setPreset('free_game')" class="event-card bg-steam-light hover:bg-steam-blue p-4 rounded-lg text-left transition-colors">
+                    <div class="font-semibold text-steam-blue">🎁 Бесплатная игра</div>
+                    <div class="text-sm text-gray-400 mt-1">Free Game Period</div>
                 </button>
             </div>
         </div>
