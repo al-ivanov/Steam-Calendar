@@ -43,6 +43,31 @@
             <p class="text-gray-400 text-lg">Создавайте ICS-файлы для мероприятий Steam за секунды</p>
         </header>
 
+        <!-- Import from a Steam guide -->
+        <div class="bg-steam-medium rounded-2xl shadow-2xl p-8 mb-8 border border-steam-light">
+            <h2 class="text-2xl font-semibold mb-3 text-steam-blue">🔗 Расписание со страницы Steam</h2>
+            <p class="text-gray-400 text-sm mb-5">
+                Вставьте ссылку на руководство с таблицами дат. В календарь попадут мероприятия из всех таблиц, которые ещё не закончились. Прошедшие пропускаются, текущий список заменится.
+            </p>
+            <form id="importForm" class="space-y-4">
+                <input
+                    type="url"
+                    id="guideUrl"
+                    required
+                    placeholder="https://steamcommunity.com/sharedfiles/filedetails/?id=3412688383"
+                    class="input-steam w-full px-4 py-3 rounded-lg text-white placeholder-gray-500 focus:outline-none"
+                >
+                <button
+                    type="submit"
+                    id="importBtn"
+                    class="btn-steam w-full bg-steam-green hover:bg-green-400 text-steam-dark font-semibold py-4 px-6 rounded-lg text-lg disabled:opacity-60"
+                >
+                    Загрузить в календарь
+                </button>
+                <p id="importStatus" class="text-sm text-gray-400 min-h-5" role="status"></p>
+            </form>
+        </div>
+
         <!-- Main Form -->
         <div class="bg-steam-medium rounded-2xl shadow-2xl p-8 mb-8 border border-steam-light">
             <h2 class="text-2xl font-semibold mb-6 text-steam-blue">📅 Добавить мероприятие</h2>

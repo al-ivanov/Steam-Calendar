@@ -5,6 +5,7 @@
 import { store } from './store.js';
 import { escapeHtml, formatDateTime, formatDateTimeInput } from './utils.js';
 import { downloadICS, copyToClipboard } from './export.js';
+import { importGuideSchedule } from './schedule.js';
 
 /**
  * Кнопки быстрого добавления событий (Presets)
@@ -212,6 +213,60 @@ export class ExportButtonsComponent {
 }
 
 /**
+ * Загрузка таблиц из руководства Steam
+ */
+export class GuideImportComponent {
+    init() {
+        this.form = document.getElementById('importForm');
+        this.input = document.getElementById('guideUrl');
+        this.button = document.getElementById('importBtn');
+        this.status = document.getElementById('importStatus');
+        if (!this.form || !this.input) return;
+
+        this.form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            this.importGuide();
+        });
+    }
+
+    setStatus(text, isError) {
+        if (!this.status) return;
+        this.status.textContent = text;
+        this.status.classList.toggle('text-red-400', isError);
+        this.status.classList.toggle('text-gray-400', !isError);
+    }
+
+    async importGuide() {
+        const label = this.button.textContent;
+        this.button.disabled = true;
+        this.button.textContent = 'Загружаю…';
+        this.setStatus('Открываю страницу и читаю таблицы…', false);
+
+        try {
+            const result = await importGuideSchedule(this.input.value);
+            if (result.events.length === 0) {
+                this.setStatus('Предстоящих мероприятий с датами не нашлось.', true);
+                return;
+            }
+
+            store.replaceEvents(result.events);
+            const skipped = result.skippedPast
+                ? ` Прошедшие не включены: ${result.skippedPast}.`
+                : '';
+            const undated = result.undated.length
+                ? ` Без даты: ${result.undated.join(', ')}.`
+                : '';
+            this.setStatus(`В календаре ${result.events.length} мероприятий.${skipped}${undated}`, false);
+        } catch (error) {
+            this.setStatus(error.message || 'Не удалось загрузить расписание.', true);
+        } finally {
+            this.button.disabled = false;
+            this.button.textContent = label;
+        }
+    }
+}
+
+/**
  * Инициализирует все компоненты UI.
  * Вызывать после DOMContentLoaded.
  */
@@ -220,16 +275,19 @@ export function initUIComponents() {
     const form = new EventFormComponent();
     const preset = new EventPresetComponent();
     const exportButtons = new ExportButtonsComponent();
+    const guideImport = new GuideImportComponent();
 
     list.init();
     form.init();
     preset.init();
     exportButtons.init();
+    guideImport.init();
 
     return {
         form,
         list,
         export: exportButtons,
-        preset
+        preset,
+        guideImport
     };
 }

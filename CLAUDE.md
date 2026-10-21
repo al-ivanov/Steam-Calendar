@@ -14,7 +14,8 @@ Guidance for working with this repository.
 - `index.html` — markup. Tailwind comes from the CDN script in the head, with `steam` colors in `tailwind.config`.
 - `main.js` — entry; registers the service worker and calls `initUIComponents()` on `DOMContentLoaded`.
 - `store.js` — `Store` singleton, `localStorage` key `steamCalendarEvents`.
-- `components.js` — form, list, export buttons, presets.
+- `components.js` — form, list, export buttons, presets, guide import.
+- `schedule.js` — reads sale tables from a Steam guide. Keeps events that have not ended. Times are 20:00 Europe/Moscow. Fetched via `r.jina.ai` because Steam does not allow browser CORS.
 - `export.js` — ICS download and clipboard. `DTSTART` / `DTEND` are UTC via `toISOString`. The selected timezone is `X-CUSTOM-TIMEZONE` only.
 - `utils.js` — escaping, date formatting, Steam URL normalization.
 - `service-worker.js` — cache-first. Bump `CACHE_NAME` after asset changes.

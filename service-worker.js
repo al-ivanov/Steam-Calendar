@@ -1,4 +1,4 @@
-const CACHE_NAME = 'steam-calendar-v2';
+const CACHE_NAME = 'steam-calendar-v4';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -8,6 +8,7 @@ const ASSETS_TO_CACHE = [
   './components.js',
   './export.js',
   './utils.js',
+  './schedule.js',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -39,6 +40,17 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') {
+    return;
+  }
+
+  const url = new URL(event.request.url);
+
+  // Чужие адреса (Tailwind, страница руководства) не кладём в кэш приложения.
+  // Иначе расписание застынет, а ошибка загрузки подменится главной страницей.
+  if (url.origin !== self.location.origin) {
+    event.respondWith(
+      caches.match(event.request).then(cached => cached || fetch(event.request))
+    );
     return;
   }
 

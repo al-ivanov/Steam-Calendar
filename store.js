@@ -107,6 +107,24 @@ export class Store {
     }
 
     /**
+     * Заменяет весь список, например после импорта расписания.
+     */
+    replaceEvents(events) {
+        const base = Date.now();
+        this.events = events.map((event, index) => ({
+            id: base + index,
+            name: event.name,
+            start: event.start,
+            end: event.end,
+            description: event.description || null,
+            url: event.url || null,
+            timezone: event.timezone || 'Europe/Moscow'
+        }));
+        this.saveToStorage();
+        this._notify();
+    }
+
+    /**
      * Удаляет событие по индексу
      * @param {number} index - Индекс события в массиве
      */
