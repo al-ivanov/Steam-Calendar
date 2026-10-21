@@ -1,14 +1,20 @@
+/* ========================================
+   CSS STYLES — Steam Calendar
+   ======================================== */
+
 body {
     background: linear-gradient(135deg, #1b2838 0%, #0f1217 100%);
     min-height: 100vh;
 }
 
+/* Глобальные стили компонентов */
 .steam-gradient {
     background: linear-gradient(135deg, #66c0f4 0%, #1b2838 100%);
 }
 
 .event-card {
     transition: all 0.3s ease;
+    animation: fadeIn 0.3s ease-out;
 }
 
 .event-card:hover {
@@ -38,4 +44,42 @@ body {
 
 .glow-text {
     text-shadow: 0 0 20px rgba(102, 192, 244, 0.5);
+}
+
+/* Добавляем плавную анимацию появления элементов */
+.hidden {
+    display: none !important;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Стили для групповых элементов (удаление) */
+.group-remove:hover svg {
+    color: #ef4444;
+    transform: scale(1.1);
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 768px) {
+    .container {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+
+    h1 {
+        font-size: 1.875rem !important;
+    }
+
+    h2 {
+        font-size: 1.5rem !important;
+    }
 }

@@ -46,7 +46,7 @@
         <!-- Main Form -->
         <div class="bg-steam-medium rounded-2xl shadow-2xl p-8 mb-8 border border-steam-light">
             <h2 class="text-2xl font-semibold mb-6 text-steam-blue">📅 Добавить мероприятие</h2>
-            
+
             <form id="eventForm" class="space-y-5">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <!-- Event Name -->
@@ -54,9 +54,9 @@
                         <label class="block text-sm font-medium text-gray-300 mb-2">
                             Название мероприятия *
                         </label>
-                        <input 
-                            type="text" 
-                            id="eventName" 
+                        <input
+                            type="text"
+                            id="eventName"
                             required
                             placeholder="Например: Steam Summer Sale 2026"
                             class="input-steam w-full px-4 py-3 rounded-lg text-white placeholder-gray-500 focus:outline-none"
@@ -68,9 +68,9 @@
                         <label class="block text-sm font-medium text-gray-300 mb-2">
                             Дата и время начала *
                         </label>
-                        <input 
-                            type="datetime-local" 
-                            id="startDate" 
+                        <input
+                            type="datetime-local"
+                            id="startDate"
                             required
                             class="input-steam w-full px-4 py-3 rounded-lg text-white focus:outline-none [color-scheme:dark]"
                         >
@@ -81,9 +81,9 @@
                         <label class="block text-sm font-medium text-gray-300 mb-2">
                             Дата и время окончания *
                         </label>
-                        <input 
-                            type="datetime-local" 
-                            id="endDate" 
+                        <input
+                            type="datetime-local"
+                            id="endDate"
                             required
                             class="input-steam w-full px-4 py-3 rounded-lg text-white focus:outline-none [color-scheme:dark]"
                         >
@@ -94,8 +94,8 @@
                         <label class="block text-sm font-medium text-gray-300 mb-2">
                             Описание
                         </label>
-                        <textarea 
-                            id="description" 
+                        <textarea
+                            id="description"
                             rows="3"
                             placeholder="Краткое описание мероприятия (необязательно)"
                             class="input-steam w-full px-4 py-3 rounded-lg text-white placeholder-gray-500 focus:outline-none resize-none"
@@ -107,9 +107,9 @@
                         <label class="block text-sm font-medium text-gray-300 mb-2">
                             Ссылка на мероприятие в Steam
                         </label>
-                        <input 
-                            type="url" 
-                            id="steamUrl" 
+                        <input
+                            type="url"
+                            id="steamUrl"
                             placeholder="https://store.steampowered.com/..."
                             class="input-steam w-full px-4 py-3 rounded-lg text-white placeholder-gray-500 focus:outline-none"
                         >
@@ -120,8 +120,8 @@
                         <label class="block text-sm font-medium text-gray-300 mb-2">
                             Часовой пояс
                         </label>
-                        <select 
-                            id="timezone" 
+                        <select
+                            id="timezone"
                             class="input-steam w-full px-4 py-3 rounded-lg text-white focus:outline-none bg-steam-dark"
                         >
                             <option value="Europe/Moscow">Москва (MSK, UTC+3)</option>
@@ -141,7 +141,7 @@
                 </div>
 
                 <!-- Add Button -->
-                <button 
+                <button
                     type="submit"
                     class="btn-steam w-full bg-steam-blue hover:bg-blue-400 text-steam-dark font-semibold py-4 px-6 rounded-lg text-lg"
                 >
@@ -154,16 +154,16 @@
         <div id="eventsList" class="space-y-4 mb-8 hidden">
             <h2 class="text-2xl font-semibold text-steam-blue">📋 Мероприятия в очереди</h2>
             <div id="eventsContainer" class="space-y-3"></div>
-            
+
             <!-- Export Buttons -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
-                <button 
+                <button
                     id="downloadBtn"
                     class="btn-steam bg-steam-green hover:bg-green-400 text-steam-dark font-semibold py-4 px-6 rounded-lg text-lg"
                 >
                     📥 Скачать ICS файл
                 </button>
-                <button 
+                <button
                     id="copyBtn"
                     class="btn-steam bg-steam-blue hover:bg-blue-400 text-steam-dark font-semibold py-4 px-6 rounded-lg text-lg"
                 >
@@ -176,27 +176,27 @@
         <div class="bg-steam-medium rounded-2xl shadow-2xl p-8 border border-steam-light">
             <h2 class="text-2xl font-semibold mb-6 text-steam-blue">⚡ Быстрое добавление</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                <button onclick="setPreset('sale')" class="event-card bg-steam-light hover:bg-steam-blue p-4 rounded-lg text-left transition-colors">
+                <button type="button" data-preset="sale" class="event-card bg-steam-light hover:bg-steam-blue p-4 rounded-lg text-left transition-colors">
                     <div class="font-semibold text-steam-blue">🏷️ Summer Sale</div>
                     <div class="text-sm text-gray-400 mt-1">Летняя распродажа</div>
                 </button>
-                <button onclick="setPreset('winter_sale')" class="event-card bg-steam-light hover:bg-steam-blue p-4 rounded-lg text-left transition-colors">
+                <button type="button" data-preset="winter_sale" class="event-card bg-steam-light hover:bg-steam-blue p-4 rounded-lg text-left transition-colors">
                     <div class="font-semibold text-steam-blue">❄️ Winter Sale</div>
                     <div class="text-sm text-gray-400 mt-1">Зимняя распродажа</div>
                 </button>
-                <button onclick="setPreset('autumn_sale')" class="event-card bg-steam-light hover:bg-steam-blue p-4 rounded-lg text-left transition-colors">
+                <button type="button" data-preset="autumn_sale" class="event-card bg-steam-light hover:bg-steam-blue p-4 rounded-lg text-left transition-colors">
                     <div class="font-semibold text-steam-blue">🍂 Autumn Sale</div>
                     <div class="text-sm text-gray-400 mt-1">Осенняя распродажа</div>
                 </button>
-                <button onclick="setPreset('release')" class="event-card bg-steam-light hover:bg-steam-blue p-4 rounded-lg text-left transition-colors">
+                <button type="button" data-preset="release" class="event-card bg-steam-light hover:bg-steam-blue p-4 rounded-lg text-left transition-colors">
                     <div class="font-semibold text-steam-blue">🎮 Релиз игры</div>
                     <div class="text-sm text-gray-400 mt-1">Выход новой игры</div>
                 </button>
-                <button onclick="setPreset('event')" class="event-card bg-steam-light hover:bg-steam-blue p-4 rounded-lg text-left transition-colors">
+                <button type="button" data-preset="event" class="event-card bg-steam-light hover:bg-steam-blue p-4 rounded-lg text-left transition-colors">
                     <div class="font-semibold text-steam-blue">🎯 Игровое событие</div>
                     <div class="text-sm text-gray-400 mt-1">Событие в игре</div>
                 </button>
-                <button onclick="setPreset('free_game')" class="event-card bg-steam-light hover:bg-steam-blue p-4 rounded-lg text-left transition-colors">
+                <button type="button" data-preset="free_game" class="event-card bg-steam-light hover:bg-steam-blue p-4 rounded-lg text-left transition-colors">
                     <div class="font-semibold text-steam-blue">🎁 Бесплатная игра</div>
                     <div class="text-sm text-gray-400 mt-1">Free Game Period</div>
                 </button>
@@ -209,6 +209,6 @@
         </footer>
     </div>
 
-    <script src="script.js"></script>
+    <script type="module" src="./main.js"></script>
 </body>
 </html>

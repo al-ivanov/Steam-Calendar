@@ -1,9 +1,13 @@
-const CACHE_NAME = 'steam-calendar-v1';
+const CACHE_NAME = 'steam-calendar-v2';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './style.css',
-  './script.js',
+  './main.js',
+  './store.js',
+  './components.js',
+  './export.js',
+  './utils.js',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
